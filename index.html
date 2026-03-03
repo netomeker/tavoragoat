@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Interativo de Emagrecimento</title>
+  <meta
+    name="description"
+    content="Quiz de selecao com opcoes clicaveis para identificar seu perfil de emagrecimento."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <aside class="visual-panel">
+      <p class="pill">QUIZ INTERATIVO</p>
+      <h1>Responda clicando nas opcoes e descubra seu perfil</h1>
+      <p class="intro">
+        Este quiz funciona por selecao de alternativas no proprio site. Sao 7 etapas rapidas para gerar um
+        diagnostico inicial e uma recomendacao de plano.
+      </p>
+
+      <figure class="stage">
+        <img
+          id="stageImage"
+          src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1080&q=80"
+          alt="Prato saudavel organizado"
+        >
+      </figure>
+
+      <div class="proof-grid">
+        <article>
+          <strong>7 perguntas</strong>
+          <span>Fluxo simples</span>
+        </article>
+        <article>
+          <strong>100%</strong>
+          <span>Selecao na tela</span>
+        </article>
+        <article>
+          <strong>3 min</strong>
+          <span>Resultado imediato</span>
+        </article>
+      </div>
+
+      <p class="small-note">
+        Conteudo informativo. Nao substitui avaliacao de nutricionista ou medico.
+      </p>
+    </aside>
+
+    <section class="quiz-panel">
+      <header class="quiz-header" id="quizHeader">
+        <div class="header-top">
+          <p class="step-label" id="stepLabel">Etapa 1 de 7</p>
+          <p class="progress-text" id="progressText">14% concluido</p>
+        </div>
+        <h2 id="stepTitle">Qual e o seu objetivo principal agora?</h2>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="14">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </header>
+
+      <form id="quizForm" class="quiz-form" novalidate>
+        <section class="step active" data-title="Qual e o seu objetivo principal agora?">
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="goal" value="5kg" required>
+              <span>Perder ate 5kg com rotina simples</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="goal" value="10kg" required>
+              <span>Perder entre 6kg e 10kg com acompanhamento</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="goal" value="15kg_plus" required>
+              <span>Perder mais de 10kg com estrategia completa</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="goal" value="definir" required>
+              <span>Definir o corpo e reduzir gordura localizada</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="step" data-title="O que mais trava seu emagrecimento hoje?">
+          <p class="helper">Escolha uma ou mais opcoes.</p>
+          <div class="choice-grid" data-min-check="1" data-error-target="painError">
+            <label class="choice">
+              <input type="checkbox" name="pain_points" value="fome_noturna">
+              <span>Fome noturna e beliscos fora de hora</span>
+            </label>
+            <label class="choice">
+              <input type="checkbox" name="pain_points" value="compulsao">
+              <span>Compulsao por doces e carboidratos</span>
+            </label>
+            <label class="choice">
+              <input type="checkbox" name="pain_points" value="ansiedade">
+              <span>Ansiedade e comer emocional</span>
+            </label>
+            <label class="choice">
+              <input type="checkbox" name="pain_points" value="falta_tempo">
+              <span>Falta de tempo para preparar refeicoes</span>
+            </label>
+            <label class="choice">
+              <input type="checkbox" name="pain_points" value="fim_semana">
+              <span>Perda de controle no fim de semana</span>
+            </label>
+            <label class="choice">
+              <input type="checkbox" name="pain_points" value="sedentarismo">
+              <span>Dificuldade para manter treino constante</span>
+            </label>
+          </div>
+          <p class="error-message hidden" id="painError">Selecione ao menos uma opcao para continuar.</p>
+        </section>
+
+        <section class="step" data-title="Como e seu padrao alimentar na semana?">
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="eating_pattern" value="organizado" required>
+              <span>Consigo manter horarios e refeicoes com regularidade</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="eating_pattern" value="instavel" required>
+              <span>Oscilo bastante e pulo refeicoes</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="eating_pattern" value="emocional" required>
+              <span>Como mais quando estou cansado(a) ou ansioso(a)</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="eating_pattern" value="fora" required>
+              <span>Faço muitas refeicoes fora de casa</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="step" data-title="Qual seu nivel de atividade fisica atual?">
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="activity_level" value="sedentario" required>
+              <span>Sedentario(a): quase nao treino</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="activity_level" value="leve" required>
+              <span>Leve: 1 a 2 treinos por semana</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="activity_level" value="moderado" required>
+              <span>Moderado: 3 a 4 treinos por semana</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="activity_level" value="alto" required>
+              <span>Alto: 5 ou mais treinos por semana</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="step" data-title="Quanto tempo real voce consegue dedicar por dia?">
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="time_per_day" value="15" required>
+              <span>Ate 15 minutos por dia</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="time_per_day" value="30" required>
+              <span>Entre 20 e 30 minutos por dia</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="time_per_day" value="45" required>
+              <span>Entre 35 e 45 minutos por dia</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="time_per_day" value="60" required>
+              <span>1 hora ou mais por dia</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="step" data-title="Qual formato de plano combina mais com voce?">
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="format_pref" value="pratico" required>
+              <span>Plano pratico e objetivo para executar sozinho(a)</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="format_pref" value="guiado" required>
+              <span>Plano guiado com roteiro semanal</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="format_pref" value="mentoria" required>
+              <span>Plano com suporte e ajustes frequentes</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="format_pref" value="completo" required>
+              <span>Plano completo: alimentacao + treino + rotina</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="step" data-title="Qual faixa de investimento faz sentido hoje?">
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="budget" value="baixo" required>
+              <span>Ate R$97</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="budget" value="medio" required>
+              <span>R$98 a R$197</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="budget" value="alto" required>
+              <span>Acima de R$197</span>
+            </label>
+          </div>
+        </section>
+
+        <footer class="nav-row">
+          <button type="button" class="btn btn-ghost" id="backBtn">Voltar</button>
+          <button type="button" class="btn btn-primary" id="nextBtn">Continuar</button>
+          <button type="submit" class="btn btn-primary hidden" id="finishBtn">Ver resultado</button>
+        </footer>
+      </form>
+
+      <section id="resultSection" class="result hidden">
+        <header class="result-header">
+          <p class="pill">RESULTADO</p>
+          <h2 id="resultHeadline">Seu perfil principal esta pronto.</h2>
+          <p id="resultSubline"></p>
+        </header>
+
+        <div class="result-grid">
+          <article class="tile">
+            <h3>Principal bloqueio</h3>
+            <p id="rootCauseText"></p>
+          </article>
+
+          <article class="tile">
+            <h3>Estrategia recomendada</h3>
+            <p id="strategyText"></p>
+          </article>
+
+          <article class="tile">
+            <h3>Plano dos proximos 14 dias</h3>
+            <ul id="priorityList"></ul>
+          </article>
+
+          <article class="tile">
+            <h3>Execucao ideal para voce</h3>
+            <p id="executionText"></p>
+          </article>
+        </div>
+
+        <article class="offer-card">
+          <div class="offer-top">
+            <p class="offer-tag">OFERTA PREMIUM</p>
+            <h3>Protocolo de Emagrecimento Personalizado</h3>
+            <p>
+              Desbloqueie um plano completo com alimentacao, treino, rotina e suporte para acelerar resultados com
+              consistencia.
+            </p>
+          </div>
+
+          <div class="locked-grid">
+            <div class="locked-item">Plano alimentar de 28 dias</div>
+            <div class="locked-item">Treinos semanais por nivel</div>
+            <div class="locked-item">Lista de compras inteligente</div>
+            <div class="locked-item">Ajustes de progresso por perfil</div>
+          </div>
+
+          <div class="price-row">
+            <p class="old-price">De R$197</p>
+            <p class="new-price">por R$97</p>
+          </div>
+
+          <div class="cta-row">
+            <a id="checkoutBtn" class="btn btn-primary" href="#" target="_blank" rel="noreferrer">
+              Desbloquear agora
+            </a>
+            <a id="whatsBtn" class="btn btn-ghost" href="#" target="_blank" rel="noreferrer">
+              Falar no WhatsApp
+            </a>
+          </div>
+          <p class="integration-note" id="integrationNote"></p>
+        </article>
+
+        <button type="button" class="btn btn-ghost restart-btn" id="restartBtn">Refazer quiz</button>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
